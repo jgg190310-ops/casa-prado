@@ -1,0 +1,20 @@
+name: Seed site
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copiar casa-prado do repo Imoveis
+        run: |
+          if [ -f index.html ]; then echo "ja populado"; exit 0; fi
+          git clone --depth 1 https://github.com/jgg190310-ops/Imoveis.git /tmp/imv
+          cp -r /tmp/imv/casa-prado/. ./
+          rm -rf /tmp/imv
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Site casa-prado (Augusto)" || exit 0
+          git push
