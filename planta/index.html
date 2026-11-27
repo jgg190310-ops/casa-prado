@@ -1368,70 +1368,96 @@ const CASAS = [
 /* ------------------------------------------------------------------ 6 QUARTOS PE NA AREIA */
 {
   id: 'beira-mar', aba: '6 quartos · Pé na areia',
-  titulo: ['Basevi · praia da Lagoa Pequena', 'Casa de 6 quartos, pé na areia', 'Três suítes com vista para o mar, dois quartos de casal e um com duas camas de solteiro. Dois deles ficam numa construção separada, com um banheiro na frente, e a praia começa no fundo do quintal.'],
-  nota: 'Modelo montado a partir das fotos e das correções do proprietário: suítes de frente para a piscina e dois quartos separados com banheiro na frente. Sem a planta, as medidas são aproximadas.',
-  praia: { areia: 17.6, mar: 33 },
-  lote: { x0: -17, z0: -9, x1: 24, z1: 17.6, alt: 2.0, aberto: ['s'], vaos: { n: [{ c: 2, w: 4.2, portao: true }] } },
-  pisos: [{ r: [-5.6, 9.2, 5.6, 15.8], m: 'porcelanato' }],
-  pastilhas: [[11, .9, 18.4, 2.2, .6, .45, 'pedra']],
-  blocos: [
-    { casa: [-7.5, -4.8, 7.5, 4.8], y0: .3, matExt: MAT2.amarelo, venezianas: true,
-      comodos: [
-        { id: 'sala', t: 'sala', r: [-7.5, -4.8, -.5, .2], aberto: ['e'], cab: 's', semJantar: true },
-        { id: 'esc', t: 'escada', r: [-7.4, -4.7, -6.3, -.6], cab: 'w' },
-        { id: 'coz', t: 'cozinha', r: [-.5, -4.8, 4.9, .2], aberto: ['w'], cab: 'n' },
-        { id: 'lav', t: 'lavabo', r: [4.9, -4.8, 7.5, -2.4], cab: 'e', portas: [{ lado: 's', t: 1.3 }] },
-        { id: 'pass', t: 'corredor', r: [4.9, -2.4, 7.5, .2] },
-        { id: 's1', t: 'suite', camas: 'casal', r: [-7.5, .2, -2.5, 4.8], cab: 'n', area: [-5.8, .2, -2.5, 4.8], portas: [{ lado: 'n', t: 4.2 }, { lado: 's', t: 2.6, w: 1.5, tipo: 'vidro' }] },
-        { id: 's1w', t: 'banheiro', dentro: 's1', r: [-7.5, .2, -5.8, 2.3], cab: 'w', portas: [{ lado: 'e', t: 1.2 }] },
-        { id: 's2', t: 'suite', camas: 'casal', r: [-2.5, .2, 2.5, 4.8], cab: 'n', area: [-.8, .2, 2.5, 4.8], portas: [{ lado: 'n', t: 4.2 }, { lado: 's', t: 2.6, w: 1.5, tipo: 'vidro' }] },
-        { id: 's2w', t: 'banheiro', dentro: 's2', r: [-2.5, .2, -.8, 2.3], cab: 'w', portas: [{ lado: 'e', t: 1.2 }] },
-        { id: 's3', t: 'suite', camas: 'casal', r: [2.5, .2, 7.5, 4.8], cab: 'n', area: [4.2, .2, 7.5, 4.8], portas: [{ lado: 'n', t: 3.1 }, { lado: 's', t: 2.6, w: 1.5, tipo: 'vidro' }] },
-        { id: 's3w', t: 'banheiro', dentro: 's3', r: [2.5, .2, 4.2, 2.3], cab: 'w', portas: [{ lado: 'e', t: 1.2 }] },
-      ],
-      varanda: { r: [-7.5, 4.8, 7.5, 7.8], postes: 's', n: 6, redes: [[-6.9, 7.45, -4.2, 7.45], [3.1, 7.45, 5.8, 7.45]], mesas: [[-.4, 6.3]] },
-      telhado: [-8.1, -5.4, 8.1, 8.4], sub: 1.5 },
-    { casa: [-7.3, -4.1, -1.3, .5], y0: 3.3, matExt: MAT2.amarelo, venezianas: true,
-      comodos: [{ id: 'q4', t: 'quarto', camas: 'casal', r: [-7.3, -4.1, -1.3, .5], cab: 'n', portas: [{ lado: 's', t: 3.0, w: 1.4, tipo: 'vidro' }] }],
-      sacada: [-6.6, .5, -2.0, 1.8], telhado: [-7.8, -4.6, -.8, 2.2], sub: 1.3 },
-    { casa: [11.8, -3.6, 20.2, .6], y0: .3, matExt: MAT2.amarelo, venezianas: true,
-      comodos: [
-        { id: 'q5', t: 'quarto', camas: 'casal', r: [11.8, -3.6, 16, .6], cab: 'n', portas: [{ lado: 's', t: 3.3 }] },
-        { id: 'q6', t: 'quarto', camas: 'solteiros', r: [16, -3.6, 20.2, .6], cab: 'n', portas: [{ lado: 's', t: .9 }] },
-      ], telhado: [11.2, -4.2, 20.8, 1.6], sub: 1.1 },
-    { casa: [14.6, 2.4, 17.4, 4.6], y0: .2, matExt: MAT2.amarelo,
-      comodos: [{ id: 'wcx', t: 'banheiro', r: [14.6, 2.4, 17.4, 4.6], cab: 's', portas: [{ lado: 'n', t: 1.4 }] }],
-      telhado: [14.2, 2.0, 17.8, 5.0], sub: .7 },
+  matTelha: 'telhaCl',
+  titulo: ['Basevi · praia da Lagoa Pequena', 'Casa de 6 quartos, pé na areia', 'Refeita pelo croqui do Augusto: a suíte máster no andar de cima, em cima da sala de estar, as suítes 1 e 2 de frente para a piscina e a praia, e os quartos 1 e 2 num anexo no fundo do terreno.'],
+  nota: 'Modelo em escala feito pelo croqui que o Augusto mandou: garagem na entrada pela rua, cozinha, sala de TV com lavabo, sala de estar, suíte 1 e suíte 2 no térreo, anexo com os quartos 1 e 2 no fundo, área gourmet no canto e a piscina de frente para a praia. A suíte máster fica no andar de cima, sobre a sala de estar. O croqui não traz medidas, então as dimensões são aproximadas.',
+  praia: { areia: 12.6, mar: 24 },
+  lote: { x0: -13.76, z0: -11, x1: 12, z1: 11.07, alt: 2.0, aberto: ['s'], vaos: { w: [{ c: -6, w: 5.9, portao: true }] }, rua: [-22, -40, -14.4, 40] },
+  pisos: [
+    { r: [-2.5, 4.3, 5.9, 9.7], m: 'porcelanato' },
+    { r: [-13.76, -2.99, -9.72, 1.6], m: 'cimento' },
   ],
-  piscinas: [{ forma: 'retangular', cx: 0, cz: 12.5, w: 8, d: 4.5, escada: true, borda: .55, espreg: [[-2.6, 3.1, Math.PI], [-1.7, 3.1, Math.PI], [2.2, 3.1, Math.PI]] }],
-  gourmets: [{ r: [-14.6, 5.4, -9.6, 10.2], sub: 1.2, itens: [['churrasqueira', -14.0, 7.8, Math.PI / 2], ['mesaPlastico', -11.4, 7.8, Math.PI / 2, 1.8]] }],
-  arvores: [['coqueiro', -9.5, 15.5, 1.05], ['coqueiro', -4, 16.8, .95], ['coqueiro', 3.6, 16.6, 1], ['coqueiro', 9.5, 15.2, .9], ['coqueiro', 8.5, 10.5, .85], ['coqueiro', -8.8, 11.5, .9], ['coqueiro', 22.5, 12, 1], ['coqueiro', -15.8, 14, .95], ['arbusto', 10.6, 5.2, .7], ['arbusto', -8.4, 3.8, .7], ['vaso', -6.9, 8.4, 1], ['vaso', 6.9, 8.4, 1]],
+  pastilhas: [[-9.0, 3.6, -3.0, 4.6, .8, .55, 'pedra']],
+  blocos: [
+    /* ---- corpo da frente: banheiro e suite 2 ---- */
+    { casa: [1.09, -8.99, 5.12, 1.01], y0: .3, matExt: MAT2.amarelo, venezianas: true,
+      comodos: [
+        { id: 'wc2', t: 'banheiro', r: [1.09, -8.99, 5.12, -4.99], cab: 'e', portas: [{ lado: 'e', t: 1.0, w: .8 }] },
+        { id: 's2', t: 'suite', camas: 'casal', r: [1.09, -4.99, 5.12, 1.01], cab: 'n', portas: [{ lado: 's', t: 2.3, w: 1.3, tipo: 'vidro' }, { lado: 'w', t: 1.05, w: .9 }] },
+      ],
+      telhado: [.5, -9.6, 5.7, 1.6], sub: 1.5 },
+    /* ---- corpo principal: sala de TV, lavabo, suite 1, sala de estar e cozinha ---- */
+    { casa: [-9.72, -8.99, 1.09, 3.07], y0: .3, matExt: MAT2.amarelo, venezianas: true,
+      comodos: [
+        { id: 'salatv', t: 'sala', r: [-5.75, -8.99, 1.09, -2.99], cab: 'n', semJantar: true, area: [-5.75, -6.7, 1.09, -2.99], portas: [{ lado: 'n', t: 5.75, w: 1.1 }, { lado: 's', t: 1.45, w: 2.6 }] },
+        { id: 'lav', t: 'lavabo', dentro: 'salatv', r: [-3.45, -8.99, -2.28, -6.92], cab: 'w', portas: [{ lado: 's', t: .6, w: .7 }] },
+        { id: 's1', t: 'suite', camas: 'casal', r: [-2.86, -2.99, 1.09, 3.07], cab: 'n', area: [-1.6, -2.99, 1.09, 3.07], portas: [{ lado: 'n', t: 1.7, w: 1.0 }, { lado: 's', t: 2.0, w: 1.4, tipo: 'vidro' }] },
+        { id: 's1w', t: 'banheiro', dentro: 's1', r: [-2.86, .6, -1.6, 3.07], cab: 'w', portas: [{ lado: 'e', t: 1.2, w: .7 }] },
+        { id: 'estar', t: 'sala', r: [-9.72, -2.99, -2.86, 3.07], cab: 'w', portas: [{ lado: 's', t: 3.15, w: 5.6, tipo: 'vidro' }] },
+        { id: 'coz', t: 'cozinha', r: [-9.72, -8.99, -5.75, -2.99], cab: 'w', semMesa: true, portas: [{ lado: 'n', t: 3.1, w: 1.0 }, { lado: 's', t: 1.98, w: 3.5 }] },
+      ],
+      telhado: [-10.4, -9.6, 1.7, 3.7], sub: 2.0 },
+    /* ---- andar de cima: suite master, sobre a sala de estar ---- */
+    { casa: [-9.5, -2.8, -3.1, 3.07], y0: 3.35, matExt: MAT2.amarelo, venezianas: true,
+      comodos: [
+        { id: 's3', t: 'suite', camas: 'casal', r: [-9.5, -2.8, -3.1, 3.07], cab: 'n', area: [-7.7, -2.8, -3.1, 3.07], portas: [{ lado: 's', t: 3.2, w: 1.5, tipo: 'vidro' }] },
+        { id: 's3w', t: 'banheiro', dentro: 's3', r: [-9.5, .5, -7.7, 3.07], cab: 'w', portas: [{ lado: 'e', t: 1.3, w: .7 }] },
+      ],
+      sacada: [-8.6, 3.07, -3.6, 4.5], telhado: [-10.1, -3.4, -2.5, 3.7], sub: 1.3 },
+    /* ---- anexo no fundo: quartos 1 e 2 ---- */
+    { casa: [7.91, -11, 12, -3], y0: .3, matExt: MAT2.amarelo, venezianas: true,
+      comodos: [
+        { id: 'q1', t: 'quarto', camas: 'casal', r: [7.91, -11, 12, -6.99], cab: 'e', portas: [{ lado: 'w', t: 2.0, w: 1.0 }] },
+        { id: 'q2', t: 'quarto', camas: 'casal', r: [7.91, -6.99, 12, -3], cab: 'e', portas: [{ lado: 'w', t: 2.0, w: 1.0 }] },
+      ],
+      varanda: { r: [6.5, -11, 7.91, -3], postes: 'w', n: 5, redes: [[6.75, -9.9, 6.75, -7.6]] },
+      telhado: [7.3, -11.6, 12.6, -2.4], sub: 1.3 },
+  ],
+  garagem: { r: [-13.76, -8.99, -9.72, -2.99], sub: .8, alt: 2.5, mat: 'telhaCl', carros: [[-11.74, -7.4, Math.PI / 2, 1], [-11.74, -4.6, Math.PI / 2, 3]] },
+  piscinas: [{ forma: 'retangular', cx: 1.72, cz: 7.01, w: 6.81, d: 4.0, escada: true, borda: .5, espreg: [[-2.2, -3.1, Math.PI / 2], [-1.1, -3.1, Math.PI / 2]] }],
+  gourmets: [{
+    r: [9.61, 3.01, 12, 7.01], paredes: ['e', 'n'], sub: 1.2, matParede: MAT2.muro,
+    itens: [['churrasqueira', 11.4, 4.1, -Math.PI / 2], ['pia', 11.4, 5.6, -Math.PI / 2, 1.4], ['mesa', 10.3, 5.1, 0, 2.2]],
+  }],
+  arvores: [
+    ['coqueiro', -12.5, 9.6, 1.0], ['coqueiro', -7.2, 10.2, .95], ['coqueiro', -1.4, 10.4, 1.0],
+    ['coqueiro', 4.2, 10.3, .9], ['coqueiro', 9.4, 9.8, .95], ['coqueiro', 13.6, 6.2, .9],
+    ['coqueiro', 7.0, 1.6, .85], ['palmeira', -11.8, 2.2, .9],
+    ['arbusto', 6.2, -5.4, .6], ['arbusto', 6.2, -8.2, .6], ['arbusto', -10.6, -10.2, .6],
+    ['vaso', .4, 3.6, 1], ['vaso', 6.0, -2.6, .9],
+  ],
   extra: () => {
-    estacas('x', 17.6, -17, 24);
+    estacas('x', 11.4, -14, 12);
+    // mais duas vagas no patio de cimento, ao lado da garagem coberta
+    carro(-11.74, -1.6, Math.PI / 2, G.externo, MAT2.carro2);
+    carro(-11.74, 1.0, Math.PI / 2, G.externo, MAT2.carro1);
     // barraca de praia com guarda-sois, como na foto aerea
-    [[-10, 21], [-7.5, 22.3], [-5, 21.2], [-2.5, 22.6]].forEach(([x, z], i) => { cil(.03, .03, 2.1, MAT.branco, x, 0, z, G.externo, 6); const c = new THREE.Mesh(new THREE.ConeGeometry(1.1, .45, 10), std({ color: ['#e2582e', '#e0a12f', '#d9442f', '#e2582e'][i], side: THREE.DoubleSide })); c.position.set(x, 2.15, z); c.castShadow = true; G.externo.add(c); mesaVaranda(x + .2, z + .4, G.externo, 2); });
-    caixa(5.5, 2.4, 2.4, MAT2.muro, -13.5, 0, 22, G.externo); telhado4(-16.6, 20.4, -10.4, 23.6, 2.4, .9);
+    [[-9, 16.5], [-5.6, 17.4], [-2.2, 16.6], [1.2, 17.6]].forEach(([x, z], i) => { cil(.03, .03, 2.1, MAT.branco, x, 0, z, G.externo, 6); const c = new THREE.Mesh(new THREE.ConeGeometry(1.1, .45, 10), std({ color: ['#e2582e', '#e0a12f', '#d9442f', '#e2582e'][i], side: THREE.DoubleSide })); c.position.set(x, 2.15, z); c.castShadow = true; G.externo.add(c); mesaVaranda(x + .2, z + .4, G.externo, 2); });
   },
   rotulos: [
-    { id: 'casa', nome: 'A casa', sub: 'sobrado amarelo · 3 suítes', pos: [0, 6.6, 0], tipo: 'ext', d: 24 },
-    { id: 'varanda', nome: 'Varanda', sub: 'de frente para a piscina', pos: [-3, 1.6, 6.4], tipo: 'ext', d: 12 },
-    { id: 'piscina', nome: 'Piscina', sub: 'em frente às suítes', pos: [0, 1.0, 12.5], tipo: 'ext', d: 13 },
-    { id: 'praia', nome: 'Praia da Lagoa Pequena', sub: 'no fundo do quintal', pos: [4, 1.2, 23], tipo: 'ext', d: 18 },
-    { id: 'anexo', nome: 'Quartos separados', sub: 'dois quartos e banheiro na frente', pos: [16, 4.4, -1.4], tipo: 'ext', d: 13 },
-    { id: 'quiosque', nome: 'Churrasqueira', sub: 'coberta, no jardim', pos: [-12.1, 3.4, 7.8], tipo: 'ext', d: 11 },
-    { id: 'q4', nome: 'Quarto 4', sub: 'cama de casal, andar de cima com sacada', pos: [-4.3, 7.8, -1.8], tipo: 'ext', d: 11 },
-    { id: 's1', nome: 'Suíte 1', sub: 'abre para a piscina', pos: [-4.2, 1.6, 2.6], tipo: 'int', d: 8 },
-    { id: 's2', nome: 'Suíte 2', sub: 'abre para a piscina', pos: [.8, 1.6, 2.6], tipo: 'int', d: 8 },
-    { id: 's3', nome: 'Suíte 3', sub: 'abre para a piscina', pos: [5.8, 1.6, 2.6], tipo: 'int', d: 8 },
-    { id: 'sala', nome: 'Sala', sub: 'com a escada', pos: [-4, 1.6, -2.4], tipo: 'int', d: 9 },
-    { id: 'coz', nome: 'Cozinha', sub: 'integrada com a sala', pos: [2.2, 1.6, -2.4], tipo: 'int', d: 9 },
-    { id: 'lav', nome: 'Lavabo', sub: 'da sala', pos: [6.2, 1.6, -3.6], tipo: 'int', d: 7 },
-    { id: 'q5', nome: 'Quarto 5', sub: 'cama de casal, separado da casa', pos: [13.9, 1.6, -1.6], tipo: 'int', d: 8 },
-    { id: 'q6', nome: 'Quarto 6', sub: 'duas camas de solteiro, separado da casa', pos: [18.1, 1.6, -1.6], tipo: 'int', d: 8 },
-    { id: 'wcx', nome: 'Banheiro', sub: 'na frente dos quartos', pos: [16, 1.6, 3.5], tipo: 'int', d: 7 },
+    { id: 'casa', nome: 'A casa', sub: 'sobrado amarelo · 3 suítes', pos: [-4.4, 6.9, 0], tipo: 'ext', d: 26 },
+    { id: 'piscina', nome: 'Piscina', sub: 'de frente para a praia', pos: [1.72, 1.0, 7.01], tipo: 'ext', d: 16 },
+    { id: 'praia', nome: 'Praia da Lagoa Pequena', sub: 'no fundo do quintal', pos: [-2, 1.2, 16], tipo: 'ext', d: 22 },
+    { id: 'anexo', nome: 'Anexo dos quartos', sub: 'quartos 1 e 2, com varanda', pos: [10, 4.2, -7], tipo: 'ext', d: 18 },
+    { id: 'gourmet', nome: 'Área gourmet', sub: 'churrasqueira, no canto do quintal', pos: [10.8, 3.4, 5.0], tipo: 'ext', d: 14 },
+    { id: 'garagem', nome: 'Garagem', sub: 'na entrada pela rua, quatro carros', pos: [-11.7, 2.6, -5.9], tipo: 'ext', d: 20 },
+    { id: 's3', nome: 'Suíte máster', sub: 'andar de cima, com sacada para o mar', pos: [-6.3, 7.4, .2], tipo: 'ext', d: 16 },
+    { id: 's1', nome: 'Suíte 1', sub: 'abre para a piscina', pos: [-.3, 1.6, .1], tipo: 'int', d: 9 },
+    { id: 's2', nome: 'Suíte 2', sub: 'abre para o quintal', pos: [3.1, 1.6, -1.9], tipo: 'int', d: 9 },
+    { id: 'wc2', nome: 'Banheiro', sub: 'ao lado da suíte 2', pos: [3.1, 1.6, -6.9], tipo: 'int', d: 8 },
+    { id: 'salatv', nome: 'Sala de TV', sub: 'com o lavabo', pos: [-2.3, 1.6, -6.0], tipo: 'int', d: 10 },
+    { id: 'lav', nome: 'Lavabo', sub: 'na sala de TV', pos: [-2.9, 1.6, -8.0], tipo: 'int', d: 7 },
+    { id: 'estar', nome: 'Sala de estar', sub: 'abre toda para a piscina', pos: [-6.3, 1.6, .1], tipo: 'int', d: 10 },
+    { id: 'coz', nome: 'Cozinha', sub: 'ao lado da sala de estar', pos: [-7.7, 1.6, -6.0], tipo: 'int', d: 9 },
+    { id: 'q1', nome: 'Quarto 1', sub: 'cama de casal, no anexo', pos: [10, 1.6, -9.0], tipo: 'int', d: 9 },
+    { id: 'q2', nome: 'Quarto 2', sub: 'cama de casal, no anexo', pos: [10, 1.6, -5.0], tipo: 'int', d: 9 },
   ],
-  listas: [['No terreno', ['casa', 'varanda', 'piscina', 'praia', 'anexo', 'quiosque', 'q4']], ['Dentro', ['s1', 's2', 's3', 'sala', 'coz', 'lav', 'q5', 'q6', 'wcx']]],
-  cam: { largo: { pos: [10, 27, 40], alvo: [3, 0, 4] }, estreito: { pos: [34, 34, 40], alvo: [4, 0, 6] }, planta: [3.5, 5, 56] },
+  listas: [
+    ['No terreno', ['casa', 'piscina', 'praia', 'anexo', 'gourmet', 'garagem']],
+    ['Os quartos', ['s3', 's1', 's2', 'q1', 'q2']],
+    ['Resto da casa', ['estar', 'salatv', 'coz', 'wc2', 'lav']],
+  ],
+  cam: { largo: { pos: [6, 28, 37], alvo: [-2, 0, 3] }, estreito: { pos: [30, 36, 40], alvo: [-1, 0, 3] }, planta: [-1, 0, 76] },
 },
 /* ------------------------------------------------------------------ 5 QUARTOS (PLANTA) */
 {
