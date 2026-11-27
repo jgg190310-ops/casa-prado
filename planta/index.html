@@ -1440,7 +1440,7 @@ const CASAS = [
   nota: 'Modelo em escala, feito pela planta de reforma que o Augusto mandou, já com as duas mudanças que ele marcou: o quarto pequeno ampliado e o banheiro novo da suíte 4, colado no quarto.',
   lote: { x0: -19.6, z0: -11, x1: 14.2, z1: 9.4, alt: 2.4, vaos: { s: [{ c: -3, w: 4, portao: true }, { c: 11.5, w: 4.4, portao: true }] }, rua: [-40, 9.6, 40, 16] },
   pastilhas: [[-13.6, -5.2, -10.6, 4.4, .8, .62, 'cimento', [[-18, -5, -13.4, 3.4]]], [-19.2, -5.6, -18, 4.4, .8, .62, 'cimento']],
-  pisos: [{ r: [-11.4, -5.9, -10.2, -2.0], m: 'porcelanato' }],
+  pisos: [{ r: [-11.4, -5.9, -10.2, -2.0], m: 'porcelanato' }, { r: [8.9, -4.4, 11.2, 9.0], m: 'cimento' }],
   blocos: [{
     casa: [-8.76, -4.22, 8.76, 4.23], y0: .45,
     comodos: [
@@ -1463,7 +1463,16 @@ const CASAS = [
     varanda: { r: [-10.26, -4.22, -8.76, 4.23], postes: 'w', n: 6, coluna: 'alvenaria', redes: [[-10.0, -3.4, -10.0, -.9], [-10.0, .9, -10.0, 3.4]], degraus: [[-11.4, -5.9, -10.26, -2.0, 'x']] },
     telhado: [-10.7, -4.8, 9.3, 4.8], sub: 1.7,
   }],
-  garagem: { r: [9.3, -2.6, 13.8, 8.9], sub: .45, alt: 2.5, mat: 'telhaEsc', carros: [[11.5, 6.6, 0, 1], [11.5, 3.0, 0, 2], [11.5, -.6, 0, 3]] },
+  garagem: { r: [11.2, -4.4, 13.8, 9.0], sub: .35, alt: 2.5, mat: 'telhaEsc', carros: [[12.5, 6.6, 0, 1], [12.5, 2.2, 0, 2], [12.5, -2.2, 0, 3]] },
+  extra: () => {
+    // caixas d'agua azuis no patio de cimento, entre a casa e a garagem (foto aerea do Augusto)
+    const azul = std({ color: '#1f63b4', roughness: .5 });
+    [[9.95, -2.9], [9.95, -.5]].forEach(([x, z]) => {
+      caixa(1.5, .85, 1.5, MAT2.muro, x, .06, z, G.externo);
+      cil(.72, .6, .95, azul, x, .91, z, G.externo, 18);
+      cil(.76, .76, .1, azul, x, 1.86, z, G.externo, 18);
+    });
+  },
   piscinas: [{ forma: 'arredondada', cx: -15.73, cz: -.79, w: 7.05, d: 3.33, rot: Math.PI / 2, bica: true, borda: .45, matBorda: MAT2.pedra, espreg: [[-1.6, -2.6, 0], [-.6, -2.6, 0]] }],
   gourmets: [{ r: [-19.12, 4.51, -13.1, 9.03], paredes: ['s', 'w'], sub: 1.2, matParede: MAT2.muro,
     itens: [['churrasqueira', -17.0, 8.35, Math.PI], ['pia', -15.2, 8.5, Math.PI, 1.6], ['mesa', -16.6, 6.1, 0, 2.8], ['geladeira', -18.6, 5.2, Math.PI / 2]],
@@ -1476,7 +1485,7 @@ const CASAS = [
     { id: 'piscina', nome: 'Piscina', sub: '3,3 × 7 m', pos: [-15.7, 1.0, -.8], tipo: 'ext', d: 12 },
     { id: 'deck', nome: 'Deck com pergolado', sub: '27 m²', pos: [-14.6, 3.2, -8.4], tipo: 'ext', d: 13 },
     { id: 'gourmet', nome: 'Área gourmet', sub: 'churrasqueira e lavabo', pos: [-16.1, 3.4, 6.8], tipo: 'ext', d: 12 },
-    { id: 'garagem', nome: 'Garagem coberta', sub: 'na lateral, até o portão', pos: [11.5, 3.2, 3.2], tipo: 'ext', d: 20 },
+    { id: 'garagem', nome: 'Garagem coberta', sub: 'encostada no muro da lateral, até o portão', pos: [12.5, 3.4, 2.2], tipo: 'ext', d: 20 },
     { id: 'beco', nome: 'Praia e Beco das Garrafas', sub: 'a 50 m', pos: [2, 1.4, 13.5], tipo: 'ext', d: 16 },
     { id: 's1', nome: 'Suíte 1', sub: '11,6 m²', pos: [-6.7, 1.7, -2.6], tipo: 'int', d: 8 },
     { id: 's2', nome: 'Suíte 2', sub: '11,3 m²', pos: [-6.7, 1.7, 2.7], tipo: 'int', d: 8 },
